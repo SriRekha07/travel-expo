@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic Webpage Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlog - Personal Travel Diary & Adventures</title>
+  <meta name="description" content="A personal travel diary documenting journeys, stories, memories, and photos from around the globe." />
+
+  <!-- Google Fonts for Modern & Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Link to External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       SECTION 1: NAVIGATION BAR
+       Responsive header with logo and navigation links.
+       ========================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">✈️</span>
+        <span class="logo-text">Wanderlog<span class="logo-dot">.</span></span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#journeys" class="nav-link">My Journeys</a>
+        <a href="#gallery" class="nav-link">Memories</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#journeys" class="nav-btn">Explore Map</a>
+      </nav>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle Navigation Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ==========================================
+       SECTION 2: HOME / HERO SECTION
+       Full-screen header welcome banner with call-to-action buttons.
+       ========================================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span> Explore The World
+      </div>
+      <h1 class="hero-title">
+        Documenting Adventures, <br>
+        <span class="highlight-text">One Destination</span> at a Time
+      </h1>
+      <p class="hero-description">
+        Welcome to Wanderlog! A collection of stories, photography, and personal travel guides 
+        from backpacking through historic cities to relaxing on hidden tropical beaches.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="hero-buttons">
+        <a href="#journeys" class="btn btn-primary">
+          View My Journeys 🧭
+        </a>
+        <a href="#gallery" class="btn btn-secondary">
+          Photo Gallery 📸
+        </a>
+      </div>
+
+      <!-- Travel Quick Statistics -->
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number" data-target="18">18</span>
+          <span class="stat-label">Countries Visited</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="45">45</span>
+          <span class="stat-label">Diaries Written</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="120">120+</span>
+          <span class="stat-label">Memories Logged</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#journeys" class="scroll-down-btn" aria-label="Scroll Down">
+      <span class="mouse-icon"></span>
+      <span class="scroll-arrow">↓</span>
+    </a>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 3: MY JOURNEYS SECTION
+       Destination cards showcasing travel diary entries with filter tabs.
+       ========================================== -->
+  <section class="section journeys-section" id="journeys">
+    <div class="container">
+      
+      <!-- Section Header -->
+      <div class="section-header center">
+        <span class="section-subtitle">Travel Entries</span>
+        <h2 class="section-title">My Recent Journeys</h2>
+        <p class="section-description">
+          Click on any destination card to read the full personal diary entry, highlights, and travel tips.
+        </p>
+      </div>
+
+      <!-- Filter Category Buttons -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Trips</button>
+        <button class="filter-btn" data-filter="europe">Europe</button>
+        <button class="filter-btn" data-filter="asia">Asia</button>
+        <button class="filter-btn" data-filter="tropical">Tropical</button>
+      </div>
+
+      <!-- Destination Cards Grid Layout -->
+      <div class="cards-grid" id="cards-grid">
+
+        <!-- Card 1: Santorini -->
+        <article class="destination-card" data-category="europe">
+          <div class="card-image-wrapper">
+            <img src="images/santorini.jpg" alt="Santorini, Greece whitewashed houses and sea view" class="card-img" />
+            <span class="card-badge">Europe</span>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-date">📅 June 2024</span>
+              <span class="card-readtime">⏱️ 5 min read</span>
+            </div>
+            <h3 class="card-title">Golden Sunsets & Blue Domes in Santorini</h3>
+            <p class="card-excerpt">
+              Exploring the cobblestone paths of Oia, tasting authentic Greek gyros, and watching the sunset glow over the caldera ocean.
+            </p>
+            <div class="card-footer">
+              <span class="card-location">📍 Santorini, Greece</span>
+              <button class="card-link-btn" onclick="openDiaryModal('santorini')">Read Entry &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Kyoto -->
+        <article class="destination-card" data-category="asia">
+          <div class="card-image-wrapper">
+            <img src="images/kyoto.jpg" alt="Kyoto, Japan pagoda surrounded by cherry blossoms" class="card-img" />
+            <span class="card-badge">Asia</span>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-date">📅 April 2024</span>
+              <span class="card-readtime">⏱️ 7 min read</span>
+            </div>
+            <h3 class="card-title">Spring Blossoms & Ancient Temples in Kyoto</h3>
+            <p class="card-excerpt">
+              Walking through bamboo groves in Arashiyama, peaceful matcha tea ceremonies, and serene cherry blossom strolls in Gion.
+            </p>
+            <div class="card-footer">
+              <span class="card-location">📍 Kyoto, Japan</span>
+              <button class="card-link-btn" onclick="openDiaryModal('kyoto')">Read Entry &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Swiss Alps -->
+        <article class="destination-card" data-category="europe">
+          <div class="card-image-wrapper">
+            <img src="images/swiss-alps.jpg" alt="Swiss Alps alpine valley with wooden chalet and snowy peaks" class="card-img" />
+            <span class="card-badge">Europe</span>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-date">📅 August 2023</span>
+              <span class="card-readtime">⏱️ 6 min read</span>
+            </div>
+            <h3 class="card-title">Hiking Through Alpine Meadows in Switzerland</h3>
+            <p class="card-excerpt">
+              Breathtaking train journeys through Lauterbrunnen Valley, crisp mountain air, and panoramic views of snow-capped peaks.
+            </p>
+            <div class="card-footer">
+              <span class="card-location">📍 Swiss Alps, Switzerland</span>
+              <button class="card-link-btn" onclick="openDiaryModal('swiss-alps')">Read Entry &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Bali -->
+        <article class="destination-card" data-category="tropical asia">
+          <div class="card-image-wrapper">
+            <img src="images/bali.jpg" alt="Bali tropical beach with palm trees and ocean" class="card-img" />
+            <span class="card-badge">Tropical</span>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">
+              <span class="card-date">📅 November 2023</span>
+              <span class="card-readtime">⏱️ 4 min read</span>
+            </div>
+            <h3 class="card-title">Chasing Waterfalls & Island Vibes in Bali</h3>
+            <p class="card-excerpt">
+              Sunrise hikes up Mount Batur, lush green rice terraces in Ubud, and relaxing on pristine palm-fringed beaches.
+            </p>
+            <div class="card-footer">
+              <span class="card-location">📍 Bali, Indonesia</span>
+              <button class="card-link-btn" onclick="openDiaryModal('bali')">Read Entry &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 4: TRAVEL MEMORIES PHOTO GALLERY
+       Interactive photo wall with Lightbox zoom modal.
+       ========================================== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      
+      <div class="section-header center">
+        <span class="section-subtitle">Visual Stories</span>
+        <h2 class="section-title">Travel Memories Gallery</h2>
+        <p class="section-description">
+          Snapshots of unforgettable moments captured during my travels. Click any image to view it full screen!
+        </p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid">
+
+        <div class="gallery-item" onclick="openLightbox('images/santorini.jpg', 'Santorini Caldera View, Greece', 'Cliffs overlooking the deep ocean at sunset.')">
+          <img src="images/santorini.jpg" alt="Santorini Caldera View" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Santorini Caldera</h4>
+              <p>Greece • June 2024</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/kyoto.jpg', 'Kyoto Temple Street, Japan', 'Historic wooden pagodas framed by spring cherry blossoms.')">
+          <img src="images/kyoto.jpg" alt="Kyoto Temple Street" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Gion Street</h4>
+              <p>Kyoto, Japan • April 2024</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/swiss-alps.jpg', 'Lauterbrunnen Alpine Meadows', 'Wildflowers blooming in front of giant Alpine peaks.')">
+          <img src="images/swiss-alps.jpg" alt="Lauterbrunnen Alpine Meadows" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Lauterbrunnen Valley</h4>
+              <p>Switzerland • August 2023</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/bali.jpg', 'Uluwatu Ocean View, Bali', 'Golden hour rays highlighting palm trees and turquoise water.')">
+          <img src="images/bali.jpg" alt="Uluwatu Ocean View" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Tropical Paradise</h4>
+              <p>Bali, Indonesia • Nov 2023</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/hero-bg.jpg', 'Alpine Lake Reflection', 'Peaceful morning moment reflecting on mountain waters.')">
+          <img src="images/hero-bg.jpg" alt="Alpine Lake Reflection" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Alpine Serenity</h4>
+              <p>Mountain Expedition</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('images/santorini.jpg', 'Oia Architecture', 'Whitewashed stairways in Aegean sunlight.')">
+          <img src="images/santorini.jpg" alt="Oia Architecture" />
+          <div class="gallery-overlay">
+            <div class="gallery-info">
+              <h4>Oia Village</h4>
+              <p>Greece Architecture</p>
+            </div>
+            <span class="zoom-icon">🔍</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 5: ABOUT THE TRAVELER
+       Personal story, travel preferences, and packing list.
+       ========================================== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-wrapper">
+        
+        <!-- Left Side: Profile Image & Accent Badge -->
+        <div class="about-image-column">
+          <div class="about-image-frame">
+            <img src="images/hero-bg.jpg" alt="Traveler exploring outdoors" class="about-img" />
+            <div class="experience-badge">
+              <span class="badge-num">5+</span>
+              <span class="badge-txt">Years of Adventuring</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Story Content & Info -->
+        <div class="about-content-column">
+          <span class="section-subtitle">Behind The Lens</span>
+          <h2 class="section-title">Hi, I'm Alex – The Wanderer Behind Wanderlog</h2>
+          
+          <p class="about-bio">
+            I created Wanderlog to share my passion for slow travel, culture, and photography. 
+            Whether I am navigating bustling night markets in Asia or trekking remote mountain trails in Europe, 
+            I believe that traveling transforms how we see the world and ourselves.
+          </p>
+
+          <blockquote class="travel-quote">
+            "To travel is to live — discovering new places, creating lifelong memories, and leaving a piece of your heart behind."
+          </blockquote>
+
+          <!-- Packing Essentials / Highlights -->
+          <div class="about-essentials">
+            <h4>My Travel Essentials:</h4>
+            <div class="tags-cloud">
+              <span class="tag">📷 Mirrorless Camera</span>
+              <span class="tag">📓 Travel Journal & Pen</span>
+              <span class="tag">🥾 Sturdy Hiking Boots</span>
+              <span class="tag">🎧 Noise-Canceling Headphones</span>
+              <span class="tag">🎒 Lightweight Backpack</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary about-cta">
+            Get In Touch 💬
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 6: CONTACT SECTION
+       Interactive message form and direct contact detail cards.
+       ========================================== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+
+      <div class="section-header center">
+        <span class="section-subtitle">Say Hello</span>
+        <h2 class="section-title">Let's Connect & Travel Together</h2>
+        <p class="section-description">
+          Have a question about a trip, want travel recommendations, or interested in collaborating? Drop a message below!
+        </p>
+      </div>
+
+      <div class="contact-wrapper">
+        
+        <!-- Contact Information Cards -->
+        <div class="contact-info-column">
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div class="info-details">
+              <h4>Current Location</h4>
+              <p>Currently Exploring Southeast Asia</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">📧</div>
+            <div class="info-details">
+              <h4>Email Me</h4>
+              <p>alex@wanderlog-example.com</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">💬</div>
+            <div class="info-details">
+              <h4>Social Handles</h4>
+              <p>@WanderlogJourneys on Instagram & YouTube</p>
+            </div>
+          </div>
+
+          <!-- Quick Tip Card -->
+          <div class="tip-card">
+            💡 <strong>Traveler Tip:</strong> Always keep digital backups of your passport and travel insurance documents in secure cloud storage!
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-column">
+          <form class="contact-form" id="contact-form">
+            
+            <div class="form-group">
+              <label for="name">Your Name <span class="required">*</span></label>
+              <input type="text" id="name" name="name" placeholder="e.g. Sarah Jenkins" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="e.g. sarah@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="e.g. Trip recommendation for Japan" />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span class="required">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="Share your message or travel question..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit-btn">
+              Send Message 🚀
+            </button>
+            
+            <!-- Dynamic Feedback Notification -->
+            <div class="form-status" id="form-status"></div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 7: FOOTER
+       Navigation links, newsletter signup, and copyright notice.
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      
+      <!-- Footer Brand Info -->
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo">
+          ✈️ Wanderlog<span>.</span>
+        </a>
+        <p class="footer-tagline">
+          Inspiring wanderlust and documenting authentic travel experiences around the world.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram" class="social-icon">📷</a>
+          <a href="#" aria-label="YouTube" class="social-icon">🎥</a>
+          <a href="#" aria-label="Twitter" class="social-icon">🐦</a>
+          <a href="#" aria-label="Pinterest" class="social-icon">📌</a>
+        </div>
+      </div>
+
+      <!-- Quick Nav Links -->
+      <div class="footer-nav">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#journeys">My Journeys</a></li>
+          <li><a href="#gallery">Photo Gallery</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Travel Newsletter Signup -->
+      <div class="footer-newsletter">
+        <h4>Weekly Travel Digest</h4>
+        <p>Subscribe to receive secret travel guides and fresh diary posts in your inbox.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Your email address..." required />
+          <button type="submit">Join ✉️</button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 Wanderlog Travel Diary. Built with HTML, CSS, and JS.</p>
+        <a href="#hero" class="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==========================================
+       INTERACTIVE MODALS (LIGHTBOX & DIARY MODAL)
+       ========================================== -->
+
+  <!-- Lightbox Modal for Photo Gallery -->
+  <div class="modal-lightbox" id="modal-lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <img id="lightbox-img" src="" alt="Full view preview" />
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title">Image Title</h3>
+        <p id="lightbox-desc">Image Description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diary Detail Modal for Destination Entries -->
+  <div class="modal-diary" id="modal-diary">
+    <div class="diary-modal-content">
+      <button class="diary-close" id="diary-close">&times;</button>
+      <div class="diary-header">
+        <img id="diary-modal-img" src="" alt="Destination header" />
+        <span class="diary-modal-tag" id="diary-modal-tag">Destination</span>
+      </div>
+      <div class="diary-body">
+        <div class="diary-meta-bar">
+          <span id="diary-modal-date">📅 Date</span>
+          <span id="diary-modal-location">📍 Location</span>
+        </div>
+        <h2 id="diary-modal-title">Diary Title</h2>
+        <div class="diary-text-content" id="diary-modal-text">
+          <!-- Text dynamically loaded via JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- External JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
